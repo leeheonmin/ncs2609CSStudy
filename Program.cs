@@ -25,42 +25,44 @@ using System.Windows.Media.Animation;
 using Accessibility;
 using System.CodeDom;
 using System.Windows.Automation;
-
+using System.Drawing;
+using System.Numerics;
 
 namespace CSStudy;
 
-class MyBase {}
-class MyClass : MyBase {}
+class MyBase { }
+class MyClass : MyBase { }
 delegate int Calc(int a, int b);
 delegate void Printer(string s);
 
-public static class ExClass
-{
-    public static string ToChangeCase(this String str)
-    {
-        StringBuilder sb = new StringBuilder();
-        foreach (var ch in str)
-        {
-            if (ch >= 'A' && ch <= 'Z')
-                sb.Append(((char)'a' + ch - 'A'));
-            else if (ch >= 'a' && ch <= 'z')
-                sb.Append((char)('A' + ch -'a'));
-            else
-                sb.Append(ch);
-        }
-        return sb.ToString();
-    }
-    public static bool Found(this String str, char ch)
-    {
-        int position = str.IndexOf(ch);
-        return position >= 0;
-    }
-}
+
 class Program
 {
-    delegate bool Check(int n);
-    static bool IsEven (int n) { return n % 2 == 0; }
     static void Main(string[] args)
+    {
+        
+    }
+    int height, width;
+    // public int Area
+    // {
+    //     get { return height * width;  }
+    // }
+    public int Area => height * width;
+    // public Point Move(int x, int y)
+    // {
+    //     return new Point(x * 2, y * 2);
+    // }
+    public Point Move(int x, int y) => new Point(x * 2,  y * 2);
+    // public void Print()
+    // {
+    //     Console.Write("asdf");
+    // }
+    // public static Complex operator +(Complex a, Complex b)
+    // {
+    //     return a.Add(b);
+    // }
+    public void Print() => Console.WriteLine("asdf");
+    static void DynamicSample()
     {
         dynamic v = 1;
         Console.WriteLine(v.GetType());
@@ -77,15 +79,41 @@ class Program
         Dclass1 dc1 = new();
         dc1.Run();
     }
-    static void partialSample(){
+    delegate bool Check(int n);
+    static bool IsEven(int n) { return n % 2 == 0; }
+    public static class ExClass
+    {
+        public static string ToChangeCase(this String str)
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (var ch in str)
+            {
+                if (ch >= 'A' && ch <= 'Z')
+                    sb.Append(((char)'a' + ch - 'A'));
+                else if (ch >= 'a' && ch <= 'z')
+                    sb.Append((char)('A' + ch - 'a'));
+                else
+                    sb.Append(ch);
+            }
+            return sb.ToString();
+        }
+        public static bool Found(this String str, char ch)
+        {
+            int position = str.IndexOf(ch);
+            return position >= 0;
+        }
+    }
+    static void partialSample()
+    {
         Pclass pc = new();
         pc.Get(1);
         Pstruct ps = new(100, "Kim");
         Pclass2 ps2 = new();
         ps2.Run();
-    }   
+    }
 
-    void Sample(){
+    void Sample()
+    {
         var t = new { Name = "Kim", Age = 20 };
         string s = t.Name;
         int a = t.Age;
@@ -107,10 +135,10 @@ class Program
             new { Name = "Park", Age = 45, Phone = "02-2345-1234" }
         };
 
-        var list = v.Where (p => p.Age >= 30) .Select(p => new { p.Name, p.Age });
+        var list = v.Where(p => p.Age >= 30).Select(p => new { p.Name, p.Age });
         foreach (var item in list)
         {
-            Console.WriteLine(item.Name);   
+            Console.WriteLine(item.Name);
         }
     }
     void ActionFuncSample()
@@ -118,17 +146,18 @@ class Program
         // Action
         Action a = () => Console.WriteLine("asdf");
         Action<string> p = s => Console.WriteLine(s);
-     
+
         // Func
         Func<int, int> f = n => n * 2;
         // Predicate
         Predicate<int> p2 = n => n > 0;
     }
 
-    static void LamdaSample() {
+    static void LamdaSample()
+    {
         Check c1 = IsEven;
-        Check c2 = delegate(int n) { return n % 2 == 0; };
-        Check c3 =  n => n % 2 == 0;
+        Check c2 = delegate (int n) { return n % 2 == 0; };
+        Check c3 = n => n % 2 == 0;
         // Calc cadd = new Calc(Add);
         Calc cadd = Add;
 
@@ -156,7 +185,7 @@ class Program
 
     }
     static int Add(int a, int b) { return a + b; }
-    static int Multiply(int a, int b) { return a*b; }
+    static int Multiply(int a, int b) { return a * b; }
     static void PrintNormal(string m1) { Console.WriteLine(m1); }
     static void PrintLoud(string m2) { Console.WriteLine(m2.ToUpper()); }
     static void Greet(string msg, Printer printer)
@@ -167,8 +196,9 @@ class Program
     double sum = 0d;
     DateTime time;
     bool? selected;
-    
-    static void DelegateSample2() {
+
+    static void DelegateSample2()
+    {
         area = new MyArea();
         // 이벤트 가입(구독)
         area.MyClick += Area_Click;
@@ -177,10 +207,10 @@ class Program
         // 이벤트 탈퇴(해지)
         area.MyClick -= Area_Click;
         area.ShowDialog();
-        
+
         area.MyClick += Anything;
         area.MyClick -= Anything;
-        
+
     }
 
     static void Area_Click(object sender)
@@ -193,9 +223,9 @@ class Program
         area.Text += "AfterClick";
         area.label.Text += "이것도 클릭!";
     }
-    static void Anything (object s)
+    static void Anything(object s)
     {
-        
+
     }
     void RunSort()
     {
@@ -209,7 +239,7 @@ class Program
         Util.Sort(a, comD);
     }
     // CompareDelegare와 동일한 Property
-    int AscendingCompere(int i1, int i2) 
+    int AscendingCompere(int i1, int i2)
     {
         if (i1 == i2) return 0;
         return (i2 - i1) > 0 ? 1 : -1;
@@ -247,9 +277,10 @@ class Program
         // int i = m.Ivoke("1123");
         int i = m("123");
     }
-    static void GenricSample(){
+    static void GenricSample()
+    {
         // Genric의 지정 문자의 경우 직접 사용할때 그 형태가 결정이 된다.
-        
+
         int x = 3;
         int y = 4;
         float fx = 3.0f;
@@ -260,7 +291,7 @@ class Program
         List<float> list = new();
 
         MyStack<int> numberStack = new();
-        MyStack<string> nameStack= new();
+        MyStack<string> nameStack = new();
 
         numberStack.Push(100);
         int num = numberStack.Pop();
@@ -269,7 +300,7 @@ class Program
         string str = nameStack.Pop();
     }
 
-static void StaticSample()
+    static void StaticSample()
     {
         string str = MyUtility.Convert(123);
         int i = MyUtility.ConvertBack(str);
@@ -290,7 +321,8 @@ static void StaticSample()
         p.Something();
     }
     static void IndexerSampler()
-    {   Scores s = new();
+    {
+        Scores s = new();
         s.Data[0] = 10;
         s[0] = 100;
         Console.WriteLine(s.Data[0]);
@@ -302,9 +334,10 @@ static void StaticSample()
 
         Board b = new();
         b[1, 2] = 5;
-    }    
+    }
 
-    static void PreProcess() {
+    static void PreProcess()
+    {
         bool verbose = false;
 #if (TEST_ENV)
         Console.WriteLine("테스트 환경");
@@ -335,7 +368,7 @@ static void StaticSample()
 
     static int Calc(int a, int b, string calcType = "+")
     {
-        switch(calcType)
+        switch (calcType)
         {
             case "+": return a + b;
             case "-": return a - b;
@@ -347,8 +380,8 @@ static void StaticSample()
     static void NamedParametor()
     {
         Method1("홍길동", 18, 95);
-        Method1(name : "홍길순", age : 19,score : 95);
-        Method1(score : 30, age : 30, name : "아무개");
+        Method1(name: "홍길순", age: 19, score: 95);
+        Method1(score: 30, age: 30, name: "아무개");
     }
     static void Method1(string name, int age, int score)
     {
@@ -362,13 +395,13 @@ static void StaticSample()
         Util.Swap(ref a, ref b);
         Console.WriteLine($"a = {a}, b = {b}");
     }
-        static bool GetData(int a, int b, out int c, out int d) // out은 내부 초기화
+    static bool GetData(int a, int b, out int c, out int d) // out은 내부 초기화
     {
         c = a + b;
         d = a - b;
         return true;
     }
-    
+
     static double GetData(ref int a, ref double b) // ref는 초기화가 필요
     {
         return ++a * ++b;
@@ -412,11 +445,11 @@ static void StaticSample()
         {
             throw new ArgumentException();
         }
-        else 
+        else
             this.time = time.Value;
 
         if (selected == false)
-        this.selected = selected ?? false;
+            this.selected = selected ?? false;
     }
     static void NullableSample()
     {
@@ -464,9 +497,9 @@ static void StaticSample()
         List<int> list3 = [];
         var list4 = new List<int>();
         // var list4 = new();
-        
-        int[] arr = new int[]{};
-        var arr1 = new int[]{};
+
+        int[] arr = new int[] { };
+        var arr1 = new int[] { };
         var arr2 = Array.Empty<int>();
     }
     static void MakeLotto()
@@ -484,7 +517,7 @@ static void StaticSample()
 
         while (lotto.Count < 6)
         {
-           lotto.Add(random.Next(1, 46));
+            lotto.Add(random.Next(1, 46));
         }
 
         int[] arr = lotto.ToArray();
@@ -494,7 +527,7 @@ static void StaticSample()
         Util.PrintArray(arr);
 
     }
-     // 구조체(struct)
+    // 구조체(struct)
     struct Mypoint
     {
         public int X;
@@ -524,7 +557,7 @@ static void StaticSample()
         }
         catch (IndexOutOfRangeException e)
         {
-            Console.WriteLine("인덳 버위 벗어남");  
+            Console.WriteLine("인덳 버위 벗어남");
             throw e;
         }
         catch (Exception e)
@@ -549,14 +582,14 @@ static void StaticSample()
     {
         const int CSI = 1;
         const float PI = 3.1415f;
-        
+
         Console.WriteLine(PI);
         Console.WriteLine(Math.PI);
         Console.WriteLine(StartTime);
     }
     static IEnumerable<int> Getnumber()
     {
-        yield return 10;    
+        yield return 10;
         yield return 20;
         yield return 30;
     }
@@ -587,7 +620,7 @@ static void StaticSample()
         // // foreach
         // foreach (var item in array)
         // {
-            
+
         // }
 
         // int a = 0, aa = 1;
@@ -649,7 +682,7 @@ static void StaticSample()
         {
             Console.Write(item);
         }
-        
+
     }
 
     static void SwitchSample()
@@ -721,12 +754,12 @@ static void StaticSample()
 
         Console.WriteLine(a);
         Console.WriteLine(a++);
-        Console.WriteLine(--a); 
+        Console.WriteLine(--a);
 
         byte bb = 7;
         Console.WriteLine(bb);
         byte c1 = 3, c2 = 4;
-        byte cc = (byte) ((bb & 3) | 4);
+        byte cc = (byte)((bb & 3) | 4);
         Console.WriteLine(cc);
         // int val = (a > b) ? a : b;
 
@@ -786,7 +819,7 @@ static void StaticSample()
         EnglishDay englishDay = EnglishDay.Thusday;
         if (englishDay == EnglishDay.Saturday || englishDay == EnglishDay.Sunday)
         {
-            Console.WriteLine("하루죙일 놀아라"); 
+            Console.WriteLine("하루죙일 놀아라");
         }
 
         Border b = Border.Top | Border.Bottom;
@@ -824,7 +857,7 @@ static void StaticSample()
         {
             // Console.WriteLine(charArray[i]);
         }
-        
+
         char[] charArr2 = ['A', 'B', 'C', 'D'];
         s = new string(charArr2);
         // Console.WriteLine(s);
@@ -890,37 +923,37 @@ static void StaticSample()
         if (!isValid) b = 2;
 
         Console.WriteLine("a : {0}, b : {1}", a, b);
-            
+
     }
     static void ArraySample2()
     {
         string[] players = new string[10];
         // string[] Regions = new string[3]{"서울", "경기", "부산"};
-        string[] Regions = {"서울", "경기", "부산"};
+        string[] Regions = { "서울", "경기", "부산" };
 
         Console.WriteLine("{0}, {1}", players.Length, Regions.Length);
 
-        string[,] Depts = {{"김", "경리"}, {"이", "총무"}};
-        int[,] dsum = new int[3 ,2];
+        string[,] Depts = { { "김", "경리" }, { "이", "총무" } };
+        int[,] dsum = new int[3, 2];
         // dsum[0, 0] = 0;
         // dsum[0, 1] = 1;
         // dsum[0, 2] = 2;
-        
+
 
         // int[,] dsum2 = new int[3, 2]{{0, 1}, {2, 3}, {4, 5}};
-        int[,] dsum2 = {{0, 1}, {2, 3}, {4, 5}};
+        int[,] dsum2 = { { 0, 1 }, { 2, 3 }, { 4, 5 } };
         string[,,] Cubes;
 
         int[][] A = new int[3][];
         A[0] = new int[2];
-        A[1] = new int[3]{1, 2, 3};
-        A[2] = new int[4]{1, 2, 3, 4};
+        A[1] = new int[3] { 1, 2, 3 };
+        A[2] = new int[4] { 1, 2, 3, 4 };
 
         A[0][0] = 1;
         A[0][1] = 2;
 
         int total = 0;
-        int[] scores = {80, 78, 60, 90, 100};
+        int[] scores = { 80, 78, 60, 90, 100 };
         total = CalculateSum(scores);
         // for (int i = 0; i < scores.Length; i++)
         // {    
@@ -942,9 +975,9 @@ static void StaticSample()
     }
     static void DicSample()
     {
-        Dictionary<int, string> emp = new Dictionary<int, string>();   
+        Dictionary<int, string> emp = new Dictionary<int, string>();
         emp.Add(1001, "Jane");
-        emp.Add(1002,"Tom" );
+        emp.Add(1002, "Tom");
         emp.Add(1003, "Cindy");
         string name = emp[1002];
         // Console.WriteLine(name);
@@ -988,7 +1021,7 @@ static void StaticSample()
         Hashtable scores = new Hashtable();
         scores.Add("철수", 98);
         scores.Add("영희", "95");
-        int score = (int) scores["철수"];
+        int score = (int)scores["철수"];
         Console.WriteLine(score);
     }
 
@@ -998,10 +1031,10 @@ static void StaticSample()
         s.Push(10);
         s.Push(8);
         s.Push(16);
-        Console.WriteLine("Peek : " + s.Peek()); 
+        Console.WriteLine("Peek : " + s.Peek());
         Console.WriteLine(s.Pop());
         Console.WriteLine(s.Pop());
-        
+
 
     }
     static void QueueSample()
@@ -1015,7 +1048,7 @@ static void StaticSample()
         Console.WriteLine(q.Dequeue());
         Console.WriteLine(q.Dequeue());
         // int next = q.Dequeue();
-        
+
     }
     static void ListSample()
     {
@@ -1032,7 +1065,8 @@ static void StaticSample()
             Console.WriteLine(myList[i]);
         }
     }
-    static void ArraySample() {
+    static void ArraySample()
+    {
         int[] scores = new int[100];
         scores[0] = 90;
         int val = scores[0];
@@ -1045,17 +1079,18 @@ static void StaticSample()
 
         Random rand = new Random();
 
-        for(int i = 0; i < nums.Length; i++)
+        for (int i = 0; i < nums.Length; i++)
         {
             nums[i] = rand.Next() % 100;
         }
-        for(int i = 0; i < nums.Length; i++)
+        for (int i = 0; i < nums.Length; i++)
         {
             sum += nums[i];
         }
         Console.WriteLine(sum);
     }
-    static void HelloWorld() {
+    static void HelloWorld()
+    {
         // writeline은 내용을 콘솔에 표시하고 다음줄로 간다.
 
         /* //여러줄 주석을 한번에 묶는 법
@@ -1067,7 +1102,7 @@ static void StaticSample()
         int a = 0; // a에 0을 할당한다.
         Console.WriteLine("Hello, World!");
     }
-        static  int globalVar = 7;
+    static int globalVar = 7;
     static void Varialbe()
     {
         int localVar = 5;
@@ -1075,14 +1110,15 @@ static void StaticSample()
         Console.WriteLine(localVar);
         Console.WriteLine(globalVar);
         Console.WriteLine(MAX_VAL);
-    }          
-        static void DataType() {
+    }
+    static void DataType()
+    {
         bool isRight = true;
         Console.WriteLine(isRight);
 
         int age = 30;
         Console.WriteLine("age : " + age);
-        Console.WriteLine( sizeof(int));
+        Console.WriteLine(sizeof(int));
 
         float size = 10.5f;
         Console.WriteLine(sizeof(float));
@@ -1111,14 +1147,16 @@ static void StaticSample()
         if (bi == true)
         {
             i = 1;
-        } else if (bi == false)
+        }
+        else if (bi == false)
         {
-                i = 0;
-        } else
+            i = 0;
+        }
+        else
         {
             i = -1;
         }
-       
+
         Console.WriteLine(i);
     }
 }
