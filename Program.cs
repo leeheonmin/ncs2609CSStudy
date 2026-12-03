@@ -35,12 +35,62 @@ class MyClass : MyBase { }
 delegate int Calc(int a, int b);
 delegate void Printer(string s);
 
-
+public static class ExClass
+    {
+        public static string ToChangeCase(this String str)
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (var ch in str)
+            {
+                if (ch >= 'A' && ch <= 'Z')
+                    sb.Append(((char)'a' + ch - 'A'));
+                else if (ch >= 'a' && ch <= 'z')
+                    sb.Append((char)('A' + ch - 'a'));
+                else
+                    sb.Append(ch);
+            }
+            return sb.ToString();
+        }
+        public static bool Found(this String str, char ch)
+        {
+            int position = str.IndexOf(ch);
+            return position >= 0;
+        }
+    }
 class Program
 {
     static void Main(string[] args)
     {
-        
+        int? cnt;
+        // if (rows == null)
+        // {
+        //     cnt = null;
+        // }
+        // else
+        // {
+        //     cnt = rows.Count;
+        // }
+        // int? cnt = rows?.Count;
+
+        // Customer c = custormer?[0];
+        // int? age = customer?[0]?.Age;
+
+        // int cnt2 = rows?.Count ?? 0;
+
+        List<int> list = null;
+        if (list == null)
+        {
+            list = new List<int>();
+        }
+        list.Add(1);
+
+        int? a = null;
+        int b = a ?? 1;
+        a ??= 100;
+    }
+    static List<int> AddData(List<int> list, int? a, int? b)
+    {
+        return list;
     }
     int height, width;
     // public int Area
@@ -52,7 +102,7 @@ class Program
     // {
     //     return new Point(x * 2, y * 2);
     // }
-    public Point Move(int x, int y) => new Point(x * 2,  y * 2);
+    public Point Move(int x, int y) => new Point(x * 2, y * 2);
     // public void Print()
     // {
     //     Console.Write("asdf");
@@ -81,28 +131,7 @@ class Program
     }
     delegate bool Check(int n);
     static bool IsEven(int n) { return n % 2 == 0; }
-    public static class ExClass
-    {
-        public static string ToChangeCase(this String str)
-        {
-            StringBuilder sb = new StringBuilder();
-            foreach (var ch in str)
-            {
-                if (ch >= 'A' && ch <= 'Z')
-                    sb.Append(((char)'a' + ch - 'A'));
-                else if (ch >= 'a' && ch <= 'z')
-                    sb.Append((char)('A' + ch - 'a'));
-                else
-                    sb.Append(ch);
-            }
-            return sb.ToString();
-        }
-        public static bool Found(this String str, char ch)
-        {
-            int position = str.IndexOf(ch);
-            return position >= 0;
-        }
-    }
+
     static void partialSample()
     {
         Pclass pc = new();
