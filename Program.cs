@@ -27,6 +27,7 @@ using System.CodeDom;
 using System.Windows.Automation;
 using System.Drawing;
 using System.Numerics;
+using System.Diagnostics.Metrics;
 
 namespace CSStudy;
 
@@ -60,6 +61,74 @@ public static class ExClass
 class Program
 {
     static void Main(string[] args)
+    {
+        int a, b;
+        // GetXY(out int a, out int b);
+        // GetXY(out var a, out var b);
+        // Console.WriteLine($"{a},{b}");
+        // int c;
+        // Console.WriteLine($"{c}");
+
+        int d  = 5;
+        AddTen(ref d);
+        Console.WriteLine(d);
+        MakeTen(out var e);
+        Console.WriteLine(e);
+
+        GetXY(out var f, out var g);
+        a = f + g;
+        GetXY(out var h, out var _);
+        Console.WriteLine(h);
+
+        // int number;
+        // bool success = int.TryParse("a123", out number);
+        bool success = int.TryParse("a123", out int number);
+        string input = "123";
+        if (int.TryParse(input, out var result))
+        {
+            Console.WriteLine(result);
+        }
+
+        if (int.TryParse(input, out _))
+        {
+            Console.WriteLine("숫자 입니다");
+        }
+        else
+        {
+            Console.WriteLine("숫자가 아닙니다");
+        }
+
+        Console.Write("숫자를 입력하세요");
+        string inp = Console.ReadLine();
+        if (!int.TryParse(inp, out _))
+        {
+            Console.WriteLine("숫자만 입력하세요");
+        }
+
+        Divide(17, 5, out var qq, out _);
+        Console.WriteLine($"몫 : {qq}");
+        Divide(17, 5, out _, out var rr);
+        Console.WriteLine($"나머지 : {rr}");
+    }
+    static void Divide(int a, int b, out int q, out int r)
+    {
+        q = a / b;
+        r = a % b;
+    }
+    static void MakeTen(out int n)
+    {
+        n = 10;
+    }
+    static void AddTen(ref int n)
+    {
+        n = n + 10;
+    }
+    static void GetXY(out int x, out int y)
+    {
+        x = 10;
+        y = 20;
+    }
+    static void NullSample()
     {
         int? cnt;
         // if (rows == null)
