@@ -28,6 +28,7 @@ using System.Windows.Automation;
 using System.Drawing;
 using System.Numerics;
 using System.Diagnostics.Metrics;
+using System.Xml.Schema;
 
 namespace CSStudy;
 
@@ -61,6 +62,43 @@ public static class ExClass
 class Program
 {
     static void Main(string[] args)
+    {
+        var list = new List<int>{1, 2, 3, 4, 5};
+        var r = Calculate(list);
+
+        Console.WriteLine($"{r.count}, {r.sum}, {r.average}");
+        Console.WriteLine($"{r.Item1}, {r.Item2}, {r.Item3}");
+        r.Item1 = 213;
+        
+        // (int count, int sum, double avg) = Calculate(list);
+        var (count, sum, avg) = Calculate(list);
+        
+
+        int cc, ss;
+        double aa;
+        (cc, ss, aa) = Calculate(list);
+        (cc, ss, _) = Calculate(list);
+
+        (string name, int age) person = ("홍길동", 16);
+        person.Item1 = "aaa"; // 변경 가능
+
+        int a = 1, b = 2;
+        (a, b) = (b, a); // 값 바꾸기도 가능
+
+    }
+
+    static (int count, int sum, double average) Calculate(List<int> list)
+    {
+        int cnt = 0, sum = 0;
+        double avg = 0;
+
+        cnt = list.Count();
+        sum = list.Sum();
+        avg = list.Average(); // avg = sum / cnt;
+
+        return (cnt, sum, avg);
+    }
+    static void OutSample()
     {
         int a, b;
         // GetXY(out int a, out int b);
