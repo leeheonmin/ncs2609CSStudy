@@ -39,6 +39,7 @@ delegate void Printer(string s);
 
 public static class ExClass
     {
+        
         public static string ToChangeCase(this String str)
         {
             StringBuilder sb = new StringBuilder();
@@ -62,6 +63,30 @@ public static class ExClass
 class Program
 {
     static void Main(string[] args)
+    {
+        string filename = "C:\\ncs2609CSStudy\\Util.cs";
+        string filename2 = @"C:\ncs2609CSStudy\Util.cs";
+
+        string code = @"
+        public string ReadFile(string filename) 
+        {
+            if (!string.IsNullOrEmpty(filename))
+            {
+                return File.ReadAllText(filename);
+            }
+            return string.Empty;
+        }";
+        Console.WriteLine(code);
+
+        string name = "민수";
+        int score = 90;
+        string result = $@"
+        이름 : {name}
+        점수 : {score}
+        경로 : C:\Data\{name}.txt";
+        Console.WriteLine(result);
+    }
+    static void TupleSample()
     {
         var list = new List<int>{1, 2, 3, 4, 5};
         var r = Calculate(list);
