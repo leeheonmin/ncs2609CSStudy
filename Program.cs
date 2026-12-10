@@ -38,31 +38,155 @@ delegate int Calc(int a, int b);
 delegate void Printer(string s);
 
 public static class ExClass
+{
+    public static string ToChangeCase(this String str)
     {
-        
-        public static string ToChangeCase(this String str)
+        StringBuilder sb = new StringBuilder();
+        foreach (var ch in str)
         {
-            StringBuilder sb = new StringBuilder();
-            foreach (var ch in str)
-            {
-                if (ch >= 'A' && ch <= 'Z')
-                    sb.Append(((char)'a' + ch - 'A'));
-                else if (ch >= 'a' && ch <= 'z')
-                    sb.Append((char)('A' + ch - 'a'));
-                else
-                    sb.Append(ch);
-            }
-            return sb.ToString();
+            if (ch >= 'A' && ch <= 'Z')
+                sb.Append(((char)'a' + ch - 'A'));
+            else if (ch >= 'a' && ch <= 'z')
+                sb.Append((char)('A' + ch - 'a'));
+            else
+                sb.Append(ch);
         }
-        public static bool Found(this String str, char ch)
-        {
-            int position = str.IndexOf(ch);
-            return position >= 0;
-        }
+        return sb.ToString();
     }
+    public static bool Found(this String str, char ch)
+    {
+        int position = str.IndexOf(ch);
+        return position >= 0;
+    }
+}
 class Program
 {
     static void Main(string[] args)
+    {
+        string datafile = @"C:\Temp\utf7.bin";
+        FileStream fw = File.Open(datafile, FileMode.Create);
+        using (BinaryWriter wr = new BinaryWriter(fw, Encoding.UTF7))
+        {
+            wr.Write("안녕하세요");
+            wr.Write("한");
+        }
+        var fr = File.Open(datafile, FileMode.Open);
+        using (BinaryReader rdr = new BinaryReader(fr))
+        {
+            string s = rdr.ReadString();
+            char c = rdr.ReadChar();
+
+            Console.WriteLine($"{s},{c}");
+        }
+
+        byte[] bytes = File.ReadAllBytes(@"C\Temp\utf7.bin");
+        File.WriteAllBytes(@"C\Temp\utf7.bin", bytes);
+
+        using (FileStream fs = new FileStream(@"C:\Temp\source.png", FileMode.Open))
+        {
+            int size = (int)fs.Length;
+            byte[] buff = new byte[size];
+
+            // 이미지를 10번에 걸쳐 나누어 읽음
+            for (int i = 0; i < 10; i++)
+            {
+                int n = fs.Read(buff, 0, size / 10);
+                //....
+                Console.WriteLine(n);
+            }
+        }
+
+    }
+    static void BinaryReaderSample()
+    {
+        using (BinaryReader rdr = new BinaryReader(File.Open(@"C:\Temp\data.bin", FileMode.Open)))
+        {
+            bool b = rdr.ReadBoolean();
+            int i = rdr.ReadInt32();
+            decimal d = rdr.ReadDecimal();
+            byte by = rdr.ReadByte();
+            byte[] bytes = rdr.ReadBytes(3); // 3바이트 읽기
+            string s = rdr.ReadString();
+
+            Console.WriteLine("{0},{1},{2}", b, i, s);
+        }
+    }
+    static void BinaryWriterSameple()
+    {
+        bool b = true;
+        int i = 101;
+        decimal d = 1024.05M;
+        byte by = 0xA0;
+        byte[] bytes = { 0xFF, 0x32, 0x11 };
+        string s = "Hello";
+
+        FileStream fs = File.Open(@"C:\Temp\data.bin", FileMode.Create);
+
+        using (BinaryWriter wr = new BinaryWriter(fs))
+        {
+            wr.Write(b);  // bool 
+            wr.Write(i);  // 정수
+            wr.Write(d);  // decimal
+            wr.Write(by); // byte
+            wr.Write(bytes); // bytes
+            wr.Write(s);  // 문자열 (UTF8)
+        }
+    }
+    static void StreamReaderSample()
+    {
+        string line;
+
+        using (StreamReader rdr = new StreamReader(@"C:\Temp\data.txt"))
+        {
+            while ((line = rdr.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+
+        using (StreamReader rdr = new StreamReader(@"C:\Temp\data.txt"))
+        {
+            int ch = rdr.Read();
+            Console.Write(ch);
+
+            char[] buffer = new char[10];
+            int readCount = rdr.Read(buffer, 0, 10);
+            Console.WriteLine(buffer);
+        }
+
+        using (StreamWriter wr = new StreamWriter(@"C:\Temp\data.txt"))
+        {
+            wr.WriteLine("Line 1");
+            wr.WriteLine("Line 2");
+
+            decimal val = 1024.10M;
+            wr.WriteLine(val);
+
+            char[] array = new char[5] { 'A', 'B', 'C', 'D', 'E' };
+            wr.WriteLine(array);
+        }
+
+        string data = File.ReadAllText(@"C:\Temp\data.txt");
+        Console.WriteLine(data);
+
+        string[] allLines = File.ReadAllLines(@"C:\Temp\data.txt");
+
+        IEnumerable<string> lines = File.ReadLines(@"C:\Temp\data.txt");
+        foreach (string i in lines)
+        {
+            Console.WriteLine(i);
+        }
+
+        File.WriteAllText("data.out", data);
+
+        string[] arrStr = { "I", "am", "a", "boy" };
+        File.WriteAllLines("data.out", arrStr);
+
+        File.AppendAllText("data.out", data);
+
+        File.AppendAllLines("data.out", allLines);
+    }
+    static void AtSample()
     {
         string filename = "C:\\ncs2609CSStudy\\Util.cs";
         string filename2 = @"C:\ncs2609CSStudy\Util.cs";
@@ -88,16 +212,16 @@ class Program
     }
     static void TupleSample()
     {
-        var list = new List<int>{1, 2, 3, 4, 5};
+        var list = new List<int> { 1, 2, 3, 4, 5 };
         var r = Calculate(list);
 
         Console.WriteLine($"{r.count}, {r.sum}, {r.average}");
         Console.WriteLine($"{r.Item1}, {r.Item2}, {r.Item3}");
         r.Item1 = 213;
-        
+
         // (int count, int sum, double avg) = Calculate(list);
         var (count, sum, avg) = Calculate(list);
-        
+
 
         int cc, ss;
         double aa;
@@ -132,7 +256,7 @@ class Program
         // int c;
         // Console.WriteLine($"{c}");
 
-        int d  = 5;
+        int d = 5;
         AddTen(ref d);
         Console.WriteLine(d);
         MakeTen(out var e);
