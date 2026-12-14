@@ -29,6 +29,7 @@ using System.Drawing;
 using System.Numerics;
 using System.Diagnostics.Metrics;
 using System.Xml.Schema;
+using System.Text.RegularExpressions;
 
 namespace CSStudy;
 
@@ -62,6 +63,48 @@ public static class ExClass
 class Program
 {
     static void Main(string[] args)
+    {
+        string text = "사과 3개, 바나나 12개";
+        bool hasNumber = Regex.IsMatch(text, @"\d+");
+
+        Match m = Regex.Match(text, @"\d+");
+        if (m.Success)
+        {
+            Console.WriteLine($"{m.Value} 위치 : {m.Index}");
+        }
+
+        foreach (Match item in Regex.Matches(text, @"\d+"))
+        {
+            Console.WriteLine(item.Value);
+        }
+
+        string replaced = Regex.Replace(text, @"\d+", "N");
+        Console.WriteLine(replaced);
+
+        string[] parts = Regex.Split("a, b;c", @"[,;]\s*");
+        Util.PrintArray(parts);
+
+        // . : 아무 문자 하나
+        // \d, \w, \s : 숫자, 문자/숫자, 공백
+        // [abc], / [^abc] : a, b, c 중 하나 / 그외
+        // [가-힣] : 완성형 한글의 한 글자
+        // * / + / ? : 0번 이상 / 1번 이상 / 0 or 1
+        // {3} / {2,4} : 정확히 3번 / 2~4번
+        // ^ / $ : 문자열의 시작 / 끝
+
+        Match data = Regex.Match("2026-12-14", @"(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})");
+        if (data.Success)
+        {
+            Console.WriteLine(data.Groups["year"].Value);
+            Console.WriteLine(data.Groups["month"].Value);
+            Console.WriteLine(data.Groups["day"].Value);
+        }
+
+        Regex ThreeDigits = new Regex(@"^[0-9]{3}");
+        bool ok = ThreeDigits.IsMatch("427");
+        bool ok2 = ThreeDigits.IsMatch("a6b3");
+    }
+    void fileSample()
     {
         string datafile = @"C:\Temp\utf7.bin";
         FileStream fw = File.Open(datafile, FileMode.Create);
